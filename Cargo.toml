@@ -1,0 +1,10 @@
+[package]
+name = "minigrep"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+colored = "3.0.0"
+num_cpus = "1.17.0"
+threadpool = "1.8.1"
+walkdir = "2.5.0"
