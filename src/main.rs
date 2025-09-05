@@ -28,11 +28,21 @@ impl Configs {
     }
 }
 fn run(config: Configs) -> Result<(), Box<dyn Error>> {
-    let contents = fs::read_to_string(config.fileorfolder).unwrap();
+    let contents = match fs::read_to_string(&config.fileorfolder) {
+        Ok(content) => content,
+        //skipping nonutf files
+        Err(e) if e.kind() == std::io::ErrorKind::InvalidData => {
+            return Ok(());
+        }
+        Err(_) => process::exit(0),
+    };
+
     let map = search(config.query.as_str(), contents.as_str());
+
     for (k, v) in map {
-        println!("{}", format!("{} : {}", k.to_string().green(), v.blue()));
+        println!("{} : {}", k.to_string().green(), v.blue());
     }
+
     Ok(())
 }
 fn main() {
