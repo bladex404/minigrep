@@ -3,8 +3,18 @@ name = "minigrep"
 version = "0.1.0"
 edition = "2024"
 
+
+[profile.release]
+opt-level = 3         # 0-3, or "s"/"z" for size optimization
+lto = "fat"           # Link Time Optimization (can be "thin", "fat", or true)
+codegen-units = 1     # Better optimization, slower compile
+panic = "abort"       # Smaller binaries, faster code
+strip = true          # Remove debug symbols (Rust 1.59+)
+
+
 [dependencies]
 colored = "3.0.0"
+encoding_rs = "0.8.35"
 num_cpus = "1.17.0"
 threadpool = "1.8.1"
 walkdir = "2.5.0"
